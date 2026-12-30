@@ -10,3 +10,16 @@ D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-partial\PharmaSmar
 D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-partial\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.pdb
 D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-partial\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\ref\PharmaSmart.Core.dll
 D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-partial\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSm.EA33B6EC.Up2Date
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\bin\Debug\net10.0\PharmaSmart.Core.deps.json
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\bin\Debug\net10.0\PharmaSmart.Core.dll
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\bin\Debug\net10.0\PharmaSmart.Core.pdb
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.AssemblyInfoInputs.cache
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.AssemblyInfo.cs
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.csproj.CoreCompileInputs.cache
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.sourcelink.json
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.dll
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\refint\PharmaSmart.Core.dll
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSmart.Core.pdb
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\ref\PharmaSmart.Core.dll
+D:\CDAC\Study Material\DotNet\Project Pharmasmart\PharmaSmart-razor\PharmaSmart\src\PharmaSmart.Core\obj\Debug\net10.0\PharmaSm.EA33B6EC.Up2Date
