@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "PharmaSmart.Core/1.0.0": {
+        "runtime": {
+          "PharmaSmart.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PharmaSmart.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
