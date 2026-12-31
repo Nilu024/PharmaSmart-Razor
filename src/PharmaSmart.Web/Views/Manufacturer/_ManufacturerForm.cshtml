@@ -1,0 +1,9 @@
+@model PharmaSmart.Web.Models.ManufacturerViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 px-3"></div>
+<div class="form-required-note mb-3"><span class="text-danger">*</span> Required fields</div>
+<div class="row g-3">
+  <div class="col-md-6"><label asp-for="ManufacturerName" class="form-label">Manufacturer name <span class="text-danger">*</span></label><input asp-for="ManufacturerName" class="form-control" maxlength="150" required/><span asp-validation-for="ManufacturerName" class="field-validation-error"></span></div>
+  <div class="col-md-6"><label asp-for="ContactNumber" class="form-label">Contact No<span class="text-danger">*</span></label><input asp-for="ContactNumber" class="form-control" maxlength="20" required/><span asp-validation-for="ContactNumber" class="field-validation-error"></span></div>
+  <div class="col-12"><label asp-for="Email" class="form-label">Email<span class="text-danger">*</span></label><input asp-for="Email" type="email" class="form-control" maxlength="150" required/><span asp-validation-for="Email" class="field-validation-error"></span></div>
+  <div class="col-12"><label asp-for="Address" class="form-label">Address<span class="text-danger">*</span></label><textarea asp-for="Address" class="form-control" rows="3" maxlength="1000"></textarea><span asp-validation-for="Address" class="field-validation-error"></span></div>
+</div>

@@ -1,0 +1,122 @@
+@model PharmaSmart.Core.Entities.Medicine
+@{
+    ViewData["Title"] = Model.MedicineName;
+    var ingredients = ViewBag.Ingredients as List<PharmaSmart.Core.Entities.MedicineIngredient> ?? [];
+    var units = ViewBag.Units as List<PharmaSmart.Core.Entities.MedicineUnit> ?? [];
+    var batches = ViewBag.Batches as List<PharmaSmart.Core.Entities.MedicineBatch> ?? [];
+}
+
+<partial name="_CatalogTabs" />
+<div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">@Model.MedicineName</h1>
+    <div class="text-muted">@Model.BrandName · @Model.Strength · @Model.DosageForm</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    @if (User.IsInRole("Admin") || User.IsInRole("InventoryManager"))
+    {
+      <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">Edit</a>
+    }
+  </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success">@success</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-8">
+    <section class="card">
+      <div class="card-header bg-white"><strong>Medicine information</strong></div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.Category.CategoryName</dd>
+          <dt class="col-sm-4">Manufacturer</dt><dd class="col-sm-8">@Model.Manufacturer.ManufacturerName</dd>
+          <dt class="col-sm-4">Dosage form</dt><dd class="col-sm-8">@Model.DosageForm</dd>
+          <dt class="col-sm-4">Strength</dt><dd class="col-sm-8">@Model.Strength</dd>
+          <dt class="col-sm-4">Prescription category</dt><dd class="col-sm-8">@Model.PrescriptionCategory</dd>
+          <dt class="col-sm-4">HSN code</dt><dd class="col-sm-8">@Model.HsnCode</dd>
+          <dt class="col-sm-4">GST rate</dt><dd class="col-sm-8">@Model.GstRate.ToString("0.##")%</dd>
+          <dt class="col-sm-4">Pack size</dt><dd class="col-sm-8">@Model.PackSize</dd>
+          <dt class="col-sm-4">Reorder level</dt><dd class="col-sm-8">@Model.ReorderLevel.ToString("0.###")</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card">
+      <div class="card-header bg-white"><strong>Status</strong></div>
+      <div class="card-body">
+        <p><span class="badge @(Model.Status == "Active" ? "text-bg-success" : "text-bg-secondary")">@Model.Status</span></p>
+        @if (User.IsInRole("Admin") || User.IsInRole("InventoryManager"))
+        {
+          <form asp-action="Deactivate" method="post" class="mb-2">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-outline-secondary w-100">@(Model.Status == "Active" ? "Deactivate" : "Activate")</button>
+          </form>
+        }
+        @if (User.IsInRole("Admin"))
+        {
+          <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this medicine? This only works when it has no linked inventory or transactions.');">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-outline-danger w-100">Delete</button>
+          </form>
+        }
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <section class="card">
+      <div class="card-header bg-white"><strong>Active ingredients</strong></div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Ingredient</th><th>Strength</th></tr></thead>
+          <tbody>
+          @if (ingredients.Count == 0) { <tr><td colspan="2" class="text-muted text-center py-3">No ingredients assigned.</td></tr> }
+          @foreach (var ingredient in ingredients)
+          {
+            <tr><td>@ingredient.Ingredient.IngredientName</td><td>@ingredient.StrengthValue.ToString("0.###") @ingredient.StrengthUnit</td></tr>
+          }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="card">
+      <div class="card-header bg-white"><strong>Units</strong></div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Unit</th><th>Base units</th><th>Base unit</th></tr></thead>
+          <tbody>
+          @if (units.Count == 0) { <tr><td colspan="3" class="text-muted text-center py-3">No units configured.</td></tr> }
+          @foreach (var unit in units)
+          {
+            <tr><td>@unit.UnitName</td><td>@unit.UnitsPerBaseUnit.ToString("0.###")</td><td>@(unit.IsBaseUnit ? "Yes" : "No")</td></tr>
+          }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-12">
+    <section class="card">
+      <div class="card-header bg-white"><strong>Batches</strong></div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Batch</th><th>Expiry</th><th>Available</th><th>Reserved</th><th>MRP</th><th>Status</th></tr></thead>
+          <tbody>
+          @if (batches.Count == 0) { <tr><td colspan="6" class="text-muted text-center py-3">No batches exist for this medicine.</td></tr> }
+          @foreach (var batch in batches)
+          {
+            <tr><td>@batch.BatchNumber</td><td>@batch.ExpiryDate.ToString("yyyy-MM-dd")</td><td>@batch.AvailableQuantity.ToString("0.###")</td><td>@batch.ReservedQuantity.ToString("0.###")</td><td>@batch.Mrp.ToString("0.00")</td><td>@batch.Status</td></tr>
+          }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+@model PharmaSmart.Web.Models.MedicineFormViewModel
+@{
+    ViewData["Title"] = "Edit Medicine";
+}
+
+<partial name="_CatalogTabs" />
+<div class="page-header mb-4">
+  <div><h1 class="h3 mb-1">Edit medicine</h1><p class="text-muted mb-0">Update this medicine catalog record.</p></div>
+  <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Back to details</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <form asp-action="Edit" method="post">
+      <input asp-for="Id" type="hidden" />
+      <partial name="_MedicineForm" model="Model" />
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-success">Update medicine</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-light">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

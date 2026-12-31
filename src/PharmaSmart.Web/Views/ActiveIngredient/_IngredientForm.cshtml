@@ -1,0 +1,8 @@
+@model PharmaSmart.Web.Models.ActiveIngredientViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 px-3"></div>
+<div class="form-required-note mb-3"><span class="text-danger">*</span> Required fields</div>
+<div class="row g-3">
+  <div class="col-md-6"><label asp-for="IngredientName" class="form-label">Ingredient name <span class="text-danger">*</span></label><input asp-for="IngredientName" class="form-control" maxlength="150" required/><span asp-validation-for="IngredientName" class="field-validation-error"></span></div>
+  <div class="col-md-6"><label asp-for="StandardName" class="form-label">Standard name <span class="text-danger">*</span></label><input asp-for="StandardName" class="form-control" maxlength="150" required/><span asp-validation-for="StandardName" class="field-validation-error"></span></div>
+  <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3" maxlength="1000"></textarea><span asp-validation-for="Description" class="field-validation-error"></span></div>
+</div>

@@ -1,0 +1,58 @@
+@model List<PharmaSmart.Core.Entities.ActiveIngredient>
+@{
+    ViewData["Title"] = "Active Ingredients";
+}
+<partial name="_CatalogTabs" />
+<div class="page-header mb-4">
+    <div>
+        <h1 class="h3 mb-1">Active ingredients</h1>
+        <p class="text-muted mb-0">Manage ingredients used in medicine composition.</p>
+    </div>@if(User.IsInRole("Admin")||User.IsInRole("InventoryManager")){
+    <a asp-action="Create" class="btn btn-success">Add ingredient</a>
+}
+</div>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success border-0">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger border-0">@error</div>
+}
+<section class="card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table catalog-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Standard name</th>
+                    <th>Description</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IngredientName</td>
+                        <td>@item.StandardName</td>
+                        <td>@(item.Description ?? "-")</td>
+                        <td class="text-end">@if(User.IsInRole("Admin")||User.IsInRole("InventoryManager")){
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state"><strong class="d-block text-dark">No active ingredients
+                            found</strong><span>Create an ingredient to begin.</span></div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

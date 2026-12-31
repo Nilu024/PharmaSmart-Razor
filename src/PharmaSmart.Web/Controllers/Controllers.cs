@@ -1,41 +1,70 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
 using PharmaSmart.Core.Entities;
 using PharmaSmart.Infrastructure;
 namespace PharmaSmart.Web.Controllers;
 
+public class LoginViewModel
+{
+    [Required, EmailAddress]
+    [Display(Name = "Email")]
+    public string Email { get; set; } = "";
+
+    [Required]
+    [DataType(DataType.Password)]
+    [Display(Name = "Password")]
+    public string Password { get; set; } = "";
+}
+
 public class AccountController(SignInManager<User> signIn) : Controller
 {
-    [HttpGet] public IActionResult Login() => View();
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult Login(string? returnUrl = null)
+    {
+        ViewData["ReturnUrl"] = returnUrl;
+        return View(new LoginViewModel());
+    }
 
     [HttpPost, EnableRateLimiting("login")]
-    public async Task<IActionResult> Login(string email, string password)
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
-        if (ModelState.IsValid && (await signIn.PasswordSignInAsync(email, password, false, false)).Succeeded)
-            return RedirectToAction("Index", "Home");
-        ModelState.AddModelError("", "Invalid email or password.");
-        return View();
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var result = await signIn.PasswordSignInAsync(
+            model.Email.Trim(), model.Password, false, false);
+
+        if (result.Succeeded)
+        {
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+            return RedirectToAction("Index", "Medicine");
+        }
+
+        if (result.IsLockedOut)
+            ModelState.AddModelError("", "This account is temporarily locked.");
+        else
+            ModelState.AddModelError("", "Invalid email or password.");
+
+        return View(model);
     }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult AccessDenied() => View();
 
     [HttpPost, Authorize]
     public async Task<IActionResult> Logout() { await signIn.SignOutAsync(); return RedirectToAction(nameof(Login)); }
 }
 
 [Authorize]
-public class HomeController(PharmaSmartDbContext db) : Controller
+public class HomeController : Controller
 {
-    public async Task<IActionResult> Index()
-    {
-        var today = DateOnly.FromDateTime(DateTime.Today);
-        var soon = today.AddDays(30);
-        return View(new Dictionary<string, int>
-        {
-            ["Medicines"] = await db.Medicines.CountAsync(),
-            ["Batches expiring in 30 days"] = await db.MedicineBatches.CountAsync(b => b.AvailableQuantity > 0 && b.ExpiryDate > today && b.ExpiryDate <= soon),
-            ["Expired batches in stock"] = await db.MedicineBatches.CountAsync(b => b.AvailableQuantity > 0 && b.ExpiryDate <= today)
-        });
-    }
+    public IActionResult Index() => RedirectToAction("Index", "Medicine");
 }

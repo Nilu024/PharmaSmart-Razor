@@ -1,0 +1,60 @@
+@model List<PharmaSmart.Core.Entities.Manufacturer>
+@{
+    ViewData["Title"] = "Manufacturers";
+}
+<partial name="_CatalogTabs" />
+<div class="page-header mb-4">
+    <div>
+        <h1 class="h3 mb-1">Manufacturers</h1>
+        <p class="text-muted mb-0">Manage medicine manufacturers and contact details.</p>
+    </div>@if (User.IsInRole("Admin") || User.IsInRole("InventoryManager")) {
+    <a asp-action="Create" class="btn btn-success">Add manufacturer</a>
+}
+</div>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success border-0">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger border-0">@error</div>
+}
+<section class="card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table catalog-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ManufacturerName</td>
+                        <td>@(item.ContactNumber ?? "-")</td>
+                        <td>@(item.Email ?? "-")</td>
+                        <td>@(item.Address ?? "-")</td>
+                        <td class="text-end">@if(User.IsInRole("Admin")||User.IsInRole("InventoryManager")){
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state"><strong class="d-block text-dark">No manufacturers
+                            found</strong><span>Create a manufacturer to begin.</span></div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

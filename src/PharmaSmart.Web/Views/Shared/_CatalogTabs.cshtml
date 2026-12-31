@@ -1,0 +1,10 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<nav class="catalog-tabs mb-4" aria-label="Medicine catalog sections">
+  <a asp-controller="Medicine" asp-action="Index" class="@(controller == "Medicine" ? "active" : null)" aria-current="@(controller == "Medicine" ? "page" : null)">Medicines</a>
+  <a asp-controller="MedicineBatch" asp-action="Index" class="@(controller == "MedicineBatch" ? "active" : null)" aria-current="@(controller == "MedicineBatch" ? "page" : null)">Batches &amp; stock</a>
+  <a asp-controller="Category" asp-action="Index" class="@(controller == "Category" ? "active" : null)" aria-current="@(controller == "Category" ? "page" : null)">Categories</a>
+  <a asp-controller="Manufacturer" asp-action="Index" class="@(controller == "Manufacturer" ? "active" : null)" aria-current="@(controller == "Manufacturer" ? "page" : null)">Manufacturers</a>
+  <a asp-controller="ActiveIngredient" asp-action="Index" class="@(controller == "ActiveIngredient" ? "active" : null)" aria-current="@(controller == "ActiveIngredient" ? "page" : null)">Active ingredients</a>
+</nav>

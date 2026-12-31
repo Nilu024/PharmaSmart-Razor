@@ -1,0 +1,78 @@
+@model PharmaSmart.Web.Models.MedicineFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 px-3 mb-3" role="alert"></div>
+<div class="form-required-note mb-3"><span class="text-danger">*</span> Required fields</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <label asp-for="MedicineName" class="form-label">Medicine name <span class="text-danger">*</span></label>
+    <input asp-for="MedicineName" class="form-control" maxlength="150" required />
+    <span asp-validation-for="MedicineName" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="BrandName" class="form-label">Brand name <span class="text-danger">*</span></label>
+    <input asp-for="BrandName" class="form-control" maxlength="150" required />
+    <span asp-validation-for="BrandName" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="CategoryId" class="form-label">Category <span class="text-danger">*</span></label>
+    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select" required>
+      <option value="">-- Select category --</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="ManufacturerId" class="form-label">Manufacturer <span class="text-danger">*</span></label>
+    <select asp-for="ManufacturerId" asp-items="ViewBag.Manufacturers" class="form-select" required>
+      <option value="">-- Select manufacturer --</option>
+    </select>
+    <span asp-validation-for="ManufacturerId" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="DosageForm" class="form-label">Dosage form <span class="text-danger">*</span></label>
+    <input asp-for="DosageForm" class="form-control" list="dosageForms" maxlength="50" required />
+    <datalist id="dosageForms">
+      <option value="Tablet"></option><option value="Capsule"></option><option value="Syrup"></option>
+      <option value="Injection"></option><option value="Cream"></option><option value="Drops"></option>
+    </datalist>
+    <span asp-validation-for="DosageForm" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="Strength" class="form-label">Strength <span class="text-danger">*</span></label>
+    <input asp-for="Strength" class="form-control" maxlength="50" placeholder="e.g. 500 mg" required />
+    <span asp-validation-for="Strength" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="PackSize" class="form-label">Pack size <span class="text-danger">*</span></label>
+    <input asp-for="PackSize" class="form-control" type="text" inputmode="numeric" pattern="[0-9]+" required />
+    <span asp-validation-for="PackSize" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="PrescriptionCategory" class="form-label">Prescription category <span class="text-danger">*</span></label>
+    <select asp-for="PrescriptionCategory" asp-items="ViewBag.PrescriptionCategories" class="form-select" required></select>
+    <span asp-validation-for="PrescriptionCategory" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="HsnCode" class="form-label">HSN code <span class="text-danger">*</span></label>
+    <input asp-for="HsnCode" class="form-control" maxlength="20" inputmode="numeric" pattern="[0-9]+" required />
+    <span asp-validation-for="HsnCode" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="GstRate" class="form-label">GST rate <span class="text-danger">*</span></label>
+    <select asp-for="GstRate" class="form-select" required>
+      <option value="0">0%</option><option value="5">5%</option><option value="12">12%</option>
+      <option value="18">18%</option><option value="28">28%</option>
+    </select>
+    <span asp-validation-for="GstRate" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="ReorderLevel" class="form-label">Reorder level <span class="text-danger">*</span></label>
+    <input asp-for="ReorderLevel" class="form-control" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,3})?" required />
+    <span asp-validation-for="ReorderLevel" class="field-validation-error"></span>
+  </div>
+  <div class="col-md-6">
+    <label asp-for="Status" class="form-label">Status <span class="text-danger">*</span></label>
+    <select asp-for="Status" asp-items="ViewBag.Statuses" class="form-select" required></select>
+    <span asp-validation-for="Status" class="field-validation-error"></span>
+  </div>
+</div>

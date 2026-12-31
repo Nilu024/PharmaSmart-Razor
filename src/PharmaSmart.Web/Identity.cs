@@ -18,8 +18,12 @@ public class UserStore(PharmaSmartDbContext db) : IUserPasswordStore<User>
     public async Task<IdentityResult> DeleteAsync(User u, CancellationToken c) { u.Status = "Inactive"; return await UpdateAsync(u, c); }
     public Task<User?> FindByIdAsync(string id, CancellationToken c)
     { var key = long.Parse(id); return db.Users.FirstOrDefaultAsync(u => u.Id == key && u.Status == "Active", c); }
-    public Task<User?> FindByNameAsync(string n, CancellationToken c) => db.Users.FirstOrDefaultAsync(u => u.Email == n && u.Status == "Active", c);
-    public Task SetPasswordHashAsync(User u, string? h, CancellationToken c) { u.Password = h!; return Task.CompletedTask; }
+    public Task<User?> FindByNameAsync(string n, CancellationToken c)
+    {
+        var normalized = n.Trim();
+        return db.Users.FirstOrDefaultAsync(u => u.Status == "Active" && u.Email.ToUpper() == normalized.ToUpper(), c);
+    }
+    public Task SetPasswordHashAsync(User u, string? h, CancellationToken c) { u.Password = h ?? ""; return Task.CompletedTask; }
     public Task<string?> GetPasswordHashAsync(User u, CancellationToken c) => Task.FromResult<string?>(u.Password);
     public Task<bool> HasPasswordAsync(User u, CancellationToken c) => Task.FromResult(u.Password != "");
     public void Dispose() { }

@@ -12,7 +12,13 @@ builder.Services.AddDbContext<PharmaSmartDbContext>(o => o.UseMySql(cs, new MySq
 builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
 builder.Services.AddIdentityCore<User>(o => o.Password.RequiredLength = 10)
     .AddUserStore<UserStore>().AddSignInManager().AddClaimsPrincipalFactory<ClaimsFactory>();
-builder.Services.ConfigureApplicationCookie(o => { o.ExpireTimeSpan = TimeSpan.FromMinutes(30); o.LoginPath = "/Account/Login"; o.AccessDeniedPath = "/Account/Login"; });
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    o.SlidingExpiration = true;
+    o.LoginPath = "/Account/Login";
+    o.AccessDeniedPath = "/Account/AccessDenied";
+});
 builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddRateLimiter(o =>
 {
@@ -31,25 +37,73 @@ if (!EF.IsDesignTime)
     foreach (var name in new[] { "Admin", "Pharmacist", "Cashier", "InventoryManager" })
         if (!await db.Roles.AnyAsync(r => r.RoleName == name)) db.Roles.Add(new Role { RoleName = name });
     await db.SaveChangesAsync();
-    var email = app.Configuration["ADMIN_EMAIL"]; var password = app.Configuration["ADMIN_PASSWORD"];
-    if (!await db.Users.AnyAsync() && email is not null && password is not null)
+    var email = app.Configuration["ADMIN_EMAIL"]?.Trim();
+    var password = app.Configuration["ADMIN_PASSWORD"];
+    if (!string.IsNullOrWhiteSpace(email) && !string.IsNullOrWhiteSpace(password))
     {
         await using var tx = await db.Database.BeginTransactionAsync();
         var users = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-        var admin = new User { FullName = "Administrator", Email = email, Status = "Active", CreatedAt = DateTime.UtcNow };
-        var res = await users.CreateAsync(admin, password);
-        if (!res.Succeeded) throw new InvalidOperationException(string.Join(" ", res.Errors.Select(e => e.Description)));
-        db.UserRoles.Add(new UserRole { UserId = admin.Id, RoleId = (await db.Roles.SingleAsync(r => r.RoleName == "Admin")).Id });
+        var admin = await db.Users.FirstOrDefaultAsync(u => u.Email.ToUpper() == email.ToUpper());
+
+        if (admin is null)
+        {
+            admin = new User { FullName = "Administrator", Email = email, Status = "Active", CreatedAt = DateTime.UtcNow };
+            var created = await users.CreateAsync(admin, password);
+            if (!created.Succeeded)
+                throw new InvalidOperationException(string.Join(" ", created.Errors.Select(e => e.Description)));
+        }
+        else
+        {
+            admin.Status = "Active";
+            await db.SaveChangesAsync();
+        }
+
+        var adminRole = await db.Roles.SingleAsync(r => r.RoleName == "Admin");
+        if (!await db.UserRoles.AnyAsync(x => x.UserId == admin.Id && x.RoleId == adminRole.Id))
+            db.UserRoles.Add(new UserRole { UserId = admin.Id, RoleId = adminRole.Id });
+
+        if (app.Environment.IsDevelopment())
+        {
+            var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+            admin.Password = hasher.HashPassword(admin, password);
+        }
+
         await db.SaveChangesAsync();
         await tx.CommitAsync();
     }
+
+    if (!await db.Categories.AnyAsync())
+    {
+        db.Categories.AddRange(
+            new Category { CategoryName = "Tablets", Status = "Active" },
+            new Category { CategoryName = "Capsules", Status = "Active" },
+            new Category { CategoryName = "Syrups", Status = "Active" },
+            new Category { CategoryName = "Injections", Status = "Active" },
+            new Category { CategoryName = "Topicals", Status = "Active" });
+    }
+
+    if (!await db.Manufacturers.AnyAsync())
+    {
+        db.Manufacturers.AddRange(
+            new Manufacturer { ManufacturerName = "Generic Pharmaceuticals" },
+            new Manufacturer { ManufacturerName = "HealthCare Labs" });
+    }
+
+    await db.SaveChangesAsync();
+
+    if (args.Contains("--seed-demo-catalog", StringComparer.OrdinalIgnoreCase))
+    {
+        await DemoCatalogSeeder.SeedAsync(db);
+        Console.WriteLine("Demo medicine catalog data is ready.");
+        return;
+    }
 }
-if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Account/Login"); app.UseHsts(); }
+if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); app.UseHsts(); }
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+app.MapControllerRoute("default", "{controller=Medicine}/{action=Index}/{id?}");
 app.Run();

@@ -1,0 +1,5 @@
+@model PharmaSmart.Web.Models.CategoryViewModel
+@{ ViewData["Title"] = "Edit Category"; }
+<partial name="_CatalogTabs" />
+<div class="page-header mb-4"><div><h1 class="h3 mb-1">Edit category</h1><p class="text-muted mb-0">Update this medicine classification.</p></div><a asp-action="Index" class="btn btn-outline-secondary">Back</a></div>
+<div class="card border-0 shadow-sm"><div class="card-body p-4"><form asp-action="Edit" method="post"><input asp-for="Id" type="hidden" /><partial name="_CategoryForm" /><div class="d-flex gap-2 mt-4"><button class="btn btn-success">Update category</button><a asp-action="Index" class="btn btn-light">Cancel</a></div></form></div></div>

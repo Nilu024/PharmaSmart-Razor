@@ -2182,23 +2182,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Lenovo\\.nuget\\packages\\": {},
+    "C:\\Users\\Asus\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\CDAC\\Study Material\\DotNet\\Project Pharmasmart\\PharmaSmart-partial\\PharmaSmart\\src\\PharmaSmart.Web\\PharmaSmart.Web.csproj",
+      "projectUniqueName": "D:\\DotNet\\src\\PharmaSmart.Web\\PharmaSmart.Web.csproj",
       "projectName": "PharmaSmart.Web",
-      "projectPath": "D:\\CDAC\\Study Material\\DotNet\\Project Pharmasmart\\PharmaSmart-partial\\PharmaSmart\\src\\PharmaSmart.Web\\PharmaSmart.Web.csproj",
-      "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
-      "outputPath": "D:\\CDAC\\Study Material\\DotNet\\Project Pharmasmart\\PharmaSmart-partial\\PharmaSmart\\src\\PharmaSmart.Web\\obj\\",
+      "projectPath": "D:\\DotNet\\src\\PharmaSmart.Web\\PharmaSmart.Web.csproj",
+      "packagesPath": "C:\\Users\\Asus\\.nuget\\packages\\",
+      "outputPath": "D:\\DotNet\\src\\PharmaSmart.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Asus\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -2207,7 +2207,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -2215,8 +2214,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "D:\\CDAC\\Study Material\\DotNet\\Project Pharmasmart\\PharmaSmart-partial\\PharmaSmart\\src\\PharmaSmart.Infrastructure\\PharmaSmart.Infrastructure.csproj": {
-              "projectPath": "D:\\CDAC\\Study Material\\DotNet\\Project Pharmasmart\\PharmaSmart-partial\\PharmaSmart\\src\\PharmaSmart.Infrastructure\\PharmaSmart.Infrastructure.csproj"
+            "D:\\DotNet\\src\\PharmaSmart.Infrastructure\\PharmaSmart.Infrastructure.csproj": {
+              "projectPath": "D:\\DotNet\\src\\PharmaSmart.Infrastructure\\PharmaSmart.Infrastructure.csproj"
             }
           }
         }
