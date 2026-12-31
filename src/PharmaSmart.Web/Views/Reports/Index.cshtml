@@ -1,0 +1,114 @@
+@model PharmaSmart.Web.Models.ReportsViewModel
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="page-header mb-4">
+  <div><h1 class="h3 mb-1">Reports</h1><p class="text-muted mb-0">Inventory, reorder, and expiry summaries.</p></div>
+  <a asp-action="Export" asp-route-type="@Model.Type" asp-route-days="@Model.Days" class="btn btn-outline-success">Download CSV</a>
+</div>
+
+<nav class="catalog-tabs mb-3" aria-label="Report types">
+  <a asp-action="Index" asp-route-type="inventory" class="@(Model.Type == "inventory" ? "active" : null)" aria-current="@(Model.Type == "inventory" ? "page" : null)">Inventory</a>
+  <a asp-action="Index" asp-route-type="low-stock" class="@(Model.Type == "low-stock" ? "active" : null)" aria-current="@(Model.Type == "low-stock" ? "page" : null)">Low stock</a>
+  <a asp-action="Index" asp-route-type="expiry" asp-route-days="@Model.Days" class="@(Model.Type == "expiry" ? "active" : null)" aria-current="@(Model.Type == "expiry" ? "page" : null)">Expiry</a>
+</nav>
+
+@if (Model.Type == "inventory")
+{
+  <section class="card overflow-hidden">
+    <div class="px-3 px-lg-4 py-3 border-bottom">
+      <h2 class="h6 mb-1">Current inventory</h2>
+      <div class="small text-muted">@Model.MedicineCount medicines · @Model.TotalQuantity.ToString("0.###") usable units · @Model.InventoryValue.ToString("C2") at purchase cost</div>
+    </div>
+    <div class="table-responsive">
+      <table class="table catalog-table align-middle mb-0">
+        <thead><tr><th>Medicine</th><th>Category</th><th>Active batches</th><th>On hand</th><th>Value at cost</th></tr></thead>
+        <tbody>
+        @if (Model.Inventory.Count == 0)
+        {
+          <tr><td colspan="5"><div class="empty-state">No medicine records found.</div></td></tr>
+        }
+        @foreach (var row in Model.Inventory)
+        {
+          <tr>
+            <td><strong class="d-block">@row.MedicineName</strong><span class="small text-muted">@row.BrandName</span></td>
+            <td>@row.CategoryName</td><td>@row.BatchCount</td><td>@row.Quantity.ToString("0.###")</td><td>@row.Value.ToString("C2")</td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}
+else if (Model.Type == "low-stock")
+{
+  <section class="card overflow-hidden">
+    <div class="px-3 px-lg-4 py-3 border-bottom">
+      <h2 class="h6 mb-1">Medicines below reorder level</h2>
+      <div class="small text-muted">@Model.LowStockCount medicines need replenishment. Stock excludes expired and inactive batches.</div>
+    </div>
+    <div class="table-responsive">
+      <table class="table catalog-table align-middle mb-0">
+        <thead><tr><th>Medicine</th><th>Usable stock</th><th>Reorder level</th><th>Shortfall</th><th><span class="visually-hidden">Action</span></th></tr></thead>
+        <tbody>
+        @if (Model.LowStock.Count == 0)
+        {
+          <tr><td colspan="5"><div class="empty-state"><strong class="d-block text-dark">No low-stock medicines</strong><span>Current usable stock meets all reorder levels.</span></div></td></tr>
+        }
+        @foreach (var row in Model.LowStock)
+        {
+          <tr>
+            <td><strong class="d-block">@row.MedicineName</strong><span class="small text-muted">@row.BrandName</span></td>
+            <td>@row.Quantity.ToString("0.###")</td><td>@row.ReorderLevel.ToString("0.###")</td><td>@row.Shortfall.ToString("0.###")</td>
+            <td class="text-end"><a asp-controller="Medicine" asp-action="Details" asp-route-id="@row.MedicineId" class="btn btn-sm btn-outline-success">Open</a></td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}
+else
+{
+  <form asp-action="Index" method="get" class="catalog-search mb-3 row align-items-end g-2">
+    <input type="hidden" name="type" value="expiry" />
+    <div class="col-sm-6 col-md-4">
+      <label for="expiryDays" class="form-label">Show batches expiring within</label>
+      <select id="expiryDays" name="days" class="form-select">
+        @foreach (var dayOption in new[] { 7, 30, 60, 90, 180, 365 })
+        {
+          if (Model.Days == dayOption) { <option value="@dayOption" selected>@dayOption days</option> }
+          else { <option value="@dayOption">@dayOption days</option> }
+        }
+      </select>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-success">Apply</button></div>
+  </form>
+  <section class="card overflow-hidden">
+    <div class="px-3 px-lg-4 py-3 border-bottom">
+      <h2 class="h6 mb-1">Expiry report</h2>
+      <div class="small text-muted">@Model.ExpiredBatchCount expired and @Model.ExpiringBatchCount due within @Model.Days days; only batches with stock are shown.</div>
+    </div>
+    <div class="table-responsive">
+      <table class="table catalog-table align-middle mb-0">
+        <thead><tr><th>Medicine</th><th>Batch</th><th>Expiry date</th><th>Days remaining</th><th>Quantity</th><th>Value at cost</th><th>Status</th></tr></thead>
+        <tbody>
+        @if (Model.Expiry.Count == 0)
+        {
+          <tr><td colspan="7"><div class="empty-state"><strong class="d-block text-dark">No batches to report</strong><span>No batches with stock expire within this period.</span></div></td></tr>
+        }
+        @foreach (var row in Model.Expiry)
+        {
+          <tr>
+            <td>@row.MedicineName</td><td><strong>@row.BatchNumber</strong></td><td>@row.ExpiryDate.ToString("yyyy-MM-dd")</td>
+            <td>@(row.DaysRemaining < 0 ? $"{Math.Abs(row.DaysRemaining)} days overdue" : row.DaysRemaining == 0 ? "Today" : $"{row.DaysRemaining} days")</td>
+            <td>@row.Quantity.ToString("0.###")</td><td>@row.ValueAtCost.ToString("C2")</td>
+            <td><span class="status-pill @(row.Status == "Expired" ? "status-inactive" : "")">@row.Status</span></td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

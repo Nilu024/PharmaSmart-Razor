@@ -1,0 +1,64 @@
+@model PharmaSmart.Web.Models.NotificationsViewModel
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="page-header mb-4">
+  <div>
+    <h1 class="h3 mb-1">Notifications</h1>
+    <p class="text-muted mb-0">@Model.UnreadCount unread inventory alert@(Model.UnreadCount == 1 ? "" : "s").</p>
+  </div>
+  @if (Model.UnreadCount > 0)
+  {
+    <form asp-action="MarkAllRead" method="post">
+      <button type="submit" class="btn btn-outline-secondary">Mark all as read</button>
+    </form>
+  }
+</div>
+
+<section class="card overflow-hidden">
+  @if (Model.Items.Count == 0)
+  {
+    <div class="empty-state">
+      <strong class="d-block text-dark">No notifications</strong>
+      <span>Inventory and expiry alerts will appear here when needed.</span>
+    </div>
+  }
+  else
+  {
+    <div class="list-group list-group-flush">
+    @foreach (var item in Model.Items)
+    {
+      <article class="list-group-item p-3 @(item.IsRead ? "" : "bg-light")">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <strong>@item.Title</strong>
+              @if (!item.IsRead) { <span class="status-pill">Unread</span> }
+            </div>
+            <p class="mb-2">@item.Message</p>
+            <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+              <time datetime="@item.CreatedAt.ToString("O")">@item.CreatedAt.ToLocalTime().ToString("g")</time>
+              @if (item.NotificationType == "LowStock")
+              {
+                <a asp-controller="Reports" asp-action="Index" asp-route-type="low-stock">View low-stock report</a>
+              }
+              else
+              {
+                <a asp-controller="Reports" asp-action="Index" asp-route-type="expiry">View expiry report</a>
+              }
+            </div>
+          </div>
+          @if (!item.IsRead)
+          {
+            <form asp-action="MarkRead" method="post" class="flex-shrink-0">
+              <input type="hidden" name="id" value="@item.Id" />
+              <button type="submit" class="btn btn-sm btn-outline-success">Mark read</button>
+            </form>
+          }
+        </div>
+      </article>
+    }
+    </div>
+  }
+</section>
