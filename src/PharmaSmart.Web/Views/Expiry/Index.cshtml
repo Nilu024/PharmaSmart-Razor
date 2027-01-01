@@ -1,0 +1,15 @@
+@model (List<MedicineBatch> Expiring, List<MedicineBatch> Expired)
+@{
+    ViewData["Title"] = "Expiry management";
+}
+<div class="page-heading"><div><p class="eyebrow">PRODUCT SAFETY</p><h1>Expiry management</h1><p class="text-muted mb-0">Review near-expiry and expired batches.</p></div><a class="btn btn-outline-primary" asp-action="Actions">View action register</a></div>
+<h2 class="section-title mt-4">Expiring within 30 days</h2>
+<div class="table-card"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry date</th><th>Quantity</th><th>Value at risk</th><th>Action</th></tr></thead><tbody>
+@foreach (var b in Model.Expiring) { <tr><td>@b.Medicine?.Name</td><td>@b.BatchNumber</td><td>@b.ExpiryDate.ToString("dd MMM yyyy")</td><td>@b.AvailableQuantity</td><td>₹@((b.AvailableQuantity * b.UnitCost).ToString("N2"))</td><td><form asp-action="RecordAction" method="post" class="d-flex gap-2"><input type="hidden" name="batchId" value="@b.Id" /><select name="actionType" class="form-select form-select-sm"><option>QUARANTINE</option><option>DISPOSAL</option></select><button class="btn btn-sm btn-primary">Record</button></form></td></tr> }
+@if (!Model.Expiring.Any()) { <tr><td colspan="6" class="empty-state">No batches expiring within 30 days.</td></tr> }
+</tbody></table></div>
+<h2 class="section-title mt-4">Expired batches with remaining stock</h2>
+<div class="table-card"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry date</th><th>Quantity</th><th>Value at risk</th><th>Action</th></tr></thead><tbody>
+@foreach (var b in Model.Expired) { <tr><td>@b.Medicine?.Name</td><td>@b.BatchNumber</td><td>@b.ExpiryDate.ToString("dd MMM yyyy")</td><td>@b.AvailableQuantity</td><td>₹@((b.AvailableQuantity * b.UnitCost).ToString("N2"))</td><td><form asp-action="RecordAction" method="post" class="d-flex gap-2"><input type="hidden" name="batchId" value="@b.Id" /><select name="actionType" class="form-select form-select-sm"><option>QUARANTINE</option><option>DISPOSAL</option></select><button class="btn btn-sm btn-primary">Record</button></form></td></tr> }
+@if (!Model.Expired.Any()) { <tr><td colspan="6" class="empty-state">No expired batches with remaining stock.</td></tr> }
+</tbody></table></div>

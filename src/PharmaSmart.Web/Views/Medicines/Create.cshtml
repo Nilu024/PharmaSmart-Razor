@@ -1,0 +1,17 @@
+@model Medicine
+@{
+    ViewData["Title"] = "Add medicine";
+}
+<div class="form-card">
+    <p class="eyebrow">MEDICINE CATALOGUE</p><h1>Add medicine</h1><p class="text-muted">Create the medicine master record before entering batch stock.</p>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3"><label asp-for="Code" class="form-label"></label><input asp-for="Code" class="form-control" placeholder="e.g. PARA001" /><span asp-validation-for="Code" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" placeholder="e.g. Paracetamol 500 mg" /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="row"><div class="col-md-6 mb-3"><label asp-for="Category" class="form-label"></label><input asp-for="Category" class="form-control" /></div><div class="col-md-6 mb-3"><label asp-for="Manufacturer" class="form-label"></label><input asp-for="Manufacturer" class="form-control" /></div></div>
+        <div class="mb-3"><label asp-for="UnitCost" class="form-label"></label><input asp-for="UnitCost" class="form-control" /><span asp-validation-for="UnitCost" class="text-danger"></span></div>
+        <div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+        <button class="btn btn-primary">Save medicine</button> <a asp-action="Index" class="btn btn-light">Cancel</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

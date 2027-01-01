@@ -1,0 +1,9 @@
+@model IEnumerable<MedicineBatch>
+@{
+    ViewData["Title"] = "Low stock";
+}
+<p class="eyebrow">INVENTORY ALERT</p><h1>Low-stock batches</h1><p class="text-muted">Batches with 10 or fewer available units.</p>
+<div class="table-card mt-4"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Batch</th><th>Available</th><th>Expiry</th><th></th></tr></thead><tbody>
+@foreach (var b in Model) { <tr><td>@b.Medicine?.Name</td><td>@b.BatchNumber</td><td><span class="quantity-pill is-low">@b.AvailableQuantity</span></td><td>@b.ExpiryDate.ToString("dd MMM yyyy")</td><td><a class="btn btn-sm btn-outline-primary" asp-action="UpdateStock" asp-route-id="@b.Id">Update stock</a></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5" class="empty-state">No low-stock batches found.</td></tr> }
+</tbody></table></div>
